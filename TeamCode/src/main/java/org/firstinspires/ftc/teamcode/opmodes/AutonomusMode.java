@@ -4,23 +4,16 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.hardware.Motor;
+import org.firstinspires.ftc.teamcode.hardware.RobotoHardware;
 
 @Autonomous
 public class AutonomusMode extends OpMode {
-    Motor motorFL = new Motor();
-    Motor motorFR = new Motor();
-    Motor motorBL = new Motor();
-    Motor motorBR = new Motor();
-
+    RobotoHardware robot = new RobotoHardware();
     ElapsedTime timer = new ElapsedTime();
 
     @Override
     public void init(){
-        motorFL.init(hardwareMap, "motorFL");
-        motorFR.init(hardwareMap, "motorFR");
-        motorBL.init(hardwareMap, "motorBL");
-        motorBR.init(hardwareMap, "motorBR");
+        robot.init(hardwareMap);
     }
 
     @Override
@@ -30,17 +23,16 @@ public class AutonomusMode extends OpMode {
 
     @Override
     public void loop(){
-
         if (timer.seconds() < 0.5) {
-            motorFL.setMotorSpeed(1, false);
-            motorFR.setMotorSpeed(1, true);
-            motorBL.setMotorSpeed(1, false);
-            motorBR.setMotorSpeed(1, true);
+            robot.motorFL.setMotorSpeed(1);
+            robot.motorFR.setMotorSpeed(1);
+            robot.motorBL.setMotorSpeed(1);
+            robot.motorBR.setMotorSpeed(1);
         } else {
-            motorFL.setMotorSpeed(0, false);
-            motorFR.setMotorSpeed(0, true);
-            motorBL.setMotorSpeed(0, false);
-            motorBR.setMotorSpeed(0, true);
+            robot.motorFL.setMotorSpeed(0);
+            robot.motorFR.setMotorSpeed(0);
+            robot.motorBL.setMotorSpeed(0);
+            robot.motorBR.setMotorSpeed(0);
         }
     }
 }

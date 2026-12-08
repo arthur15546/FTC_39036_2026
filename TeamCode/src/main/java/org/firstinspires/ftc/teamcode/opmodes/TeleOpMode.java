@@ -7,43 +7,22 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.drive.MecanumDrive;
 import org.firstinspires.ftc.teamcode.drive.VelocityLimiter;
-import org.firstinspires.ftc.teamcode.hardware.Motor;
+import org.firstinspires.ftc.teamcode.hardware.RobotoHardware;
 
 @TeleOp
 public class TeleOpMode extends OpMode {
+    RobotoHardware robot = new RobotoHardware();
     MecanumDrive mecanum = new MecanumDrive();
     VelocityLimiter limiter = new VelocityLimiter();
-    double lY=0,lX=0,rX=0;
 
-    Motor motorFL = new Motor();
-    Motor motorFR = new Motor();
-    Motor motorBL = new Motor();
-    Motor motorBR = new Motor();
-
-    Motor climb = new Motor();
+    double lY=0, lX=0, rX=0;
     double climbGiro = 0;
-
-    Motor colector = new Motor();
     double colectorGiro = 0;
-
-    Motor tiro = new Motor();
     double tiroGiro = 0;
-    boolean reverseFL = false;
-    boolean reverseFR = true;
-    boolean reverseBL = false;
-    boolean reverseBR = true;
-
 
     @Override
     public void init(){
-        motorFL.init(hardwareMap, "motorFL");
-        motorFR.init(hardwareMap, "motorFR");
-        motorBL.init(hardwareMap, "motorBL");
-        motorBR.init(hardwareMap, "motorBR");
-        colector.init(hardwareMap, "coletor");
-        climb.init(hardwareMap,"climb");
-        tiro.init(hardwareMap, "tiro");
-
+        robot.init(hardwareMap);
 
         //http://192.168.43.1:8080/dash
         telemetry = new MultipleTelemetry(
@@ -54,9 +33,9 @@ public class TeleOpMode extends OpMode {
 
     @Override
     public void loop(){
-        lY=-gamepad1.left_stick_y;
-        lX=gamepad1.left_stick_x;
-        rX=gamepad1.right_stick_x;
+        lY = -gamepad1.left_stick_y;
+        lX = gamepad1.left_stick_x;
+        rX = gamepad1.right_stick_x;
 
         double[] vel = mecanum.calculate(lY, lX, rX);
 
@@ -71,10 +50,11 @@ public class TeleOpMode extends OpMode {
             vel[2] = 0;
             vel[3] = 0;
         }
-        motorFL.setMotorSpeed(vel[0], reverseFL);
-        motorFR.setMotorSpeed(vel[1], reverseFR);
-        motorBL.setMotorSpeed(vel[2], reverseBL);
-        motorBR.setMotorSpeed(vel[3], reverseBR);
+
+        robot.motorFL.setMotorSpeed(vel[0]);
+        robot.motorFR.setMotorSpeed(vel[1]);
+        robot.motorBL.setMotorSpeed(vel[2]);
+        robot.motorBR.setMotorSpeed(vel[3]);
 
         if(gamepad1.dpad_up) {
             colectorGiro = 0.7;
@@ -93,8 +73,8 @@ public class TeleOpMode extends OpMode {
             climbGiro = 0;
         }
 
-        colector.setMotorSpeed(colectorGiro, true);
-        climb.setMotorSpeed(climbGiro, false);
+        robot.colector.setMotorSpeed(colectorGiro);
+        robot.climb.setMotorSpeed(climbGiro);
 
         if(gamepad1.y){
             tiroGiro = 0;
@@ -102,19 +82,17 @@ public class TeleOpMode extends OpMode {
         else if(gamepad1.a){
             tiroGiro = 1;
         }
-        tiro.setMotorSpeed(tiroGiro, false);
-
+        robot.tiro.setMotorSpeed(tiroGiro);
 
         if(gamepad2.x){
             colectorGiro = -gamepad2.left_stick_y;
         }
         if(gamepad2.y){
-            climbGiro = gamepad2.left_stick_y;
+            climbGiro = -gamepad2.left_stick_y;
         }
         if(gamepad2.b){
-            tiroGiro = gamepad2.left_stick_y;
+            tiroGiro = -gamepad2.left_stick_y;
         }
-
 
         telemetry.addData("lY", "%.3f", lY);
         telemetry.addData("lX", "%.3f", lX);
